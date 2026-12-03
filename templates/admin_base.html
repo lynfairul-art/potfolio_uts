@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body_class %}admin{% endblock %}
+{% block body %}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ url_for('dashboard') }}">Dasbor</a>
+    <nav aria-label="Menu admin">
+      <a href="{{ url_for('dashboard') }}">Ringkasan</a>
+      <a href="{{ url_for('edit_profile') }}">Profil</a>
+      {% for key, ent in entities.items() %}
+        <a href="{{ url_for('list_items', entity=key) }}">{{ ent.plural }}</a>
+      {% endfor %}
+      <a href="{{ url_for('index') }}">Lihat situs</a>
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <button class="btn btn-ghost" type="submit">Keluar</button>
+    </form>
+  </div>
+</header>
+<div class="container">
+  {% include "_flash.html" %}
+  {% block content %}{% endblock %}
+</div>
+{% endblock %}

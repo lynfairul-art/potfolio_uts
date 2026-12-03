@@ -1,0 +1,26 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ heading }} - Dasbor{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<form method="post" class="form" autocomplete="off">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  {% for f in fields %}
+    <div class="field{% if errors.get(f.name) %} has-error{% endif %}">
+      <label for="{{ f.name }}">{{ f.label }}{% if not f.required %} <span class="muted">(opsional)</span>{% endif %}</label>
+      {% if f.type == 'textarea' %}
+        <textarea id="{{ f.name }}" name="{{ f.name }}" rows="5" maxlength="{{ f.maxlen }}"{% if f.required %} required{% endif %}>{{ values.get(f.name, '') }}</textarea>
+      {% elif f.type == 'number' %}
+        <input id="{{ f.name }}" name="{{ f.name }}" type="number" min="{{ f.min }}" max="{{ f.max }}" value="{{ values.get(f.name, '') }}"{% if f.required %} required{% endif %}>
+      {% else %}
+        <input id="{{ f.name }}" name="{{ f.name }}" type="{{ f.type }}" maxlength="{{ f.maxlen }}" value="{{ values.get(f.name, '') }}"{% if f.required %} required{% endif %}>
+      {% endif %}
+      {% if f.hint %}<small class="muted">{{ f.hint }}</small>{% endif %}
+      {% if errors.get(f.name) %}<small class="error-text">{{ errors[f.name] }}</small>{% endif %}
+    </div>
+  {% endfor %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Simpan</button>
+    <a class="btn" href="{{ cancel }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ ent.plural }} - Dasbor{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ ent.plural }}</h1>
+  <a class="btn btn-primary" href="{{ url_for('create_item', entity=key) }}">Tambah {{ ent.label|lower }}</a>
+</div>
+{% if rows %}
+<table class="table">
+  <thead>
+    <tr>
+      {% for c in ent.columns %}<th>{{ labels[c] }}</th>{% endfor %}
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      {% for c in ent.columns %}<td data-label="{{ labels[c] }}">{{ r[c]|string|truncate(60) }}</td>{% endfor %}
+      <td data-label="Aksi" class="actions">
+        <a class="btn btn-small" href="{{ url_for('update_item', entity=key, item_id=r.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('delete_item', entity=key, item_id=r.id) }}" data-confirm="Hapus data ini? Tindakan ini tidak bisa dibatalkan.">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <button class="btn btn-small btn-danger" type="submit">Hapus</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p class="empty">Belum ada data. Tambahkan {{ ent.label|lower }} pertamamu.</p>
+{% endif %}
+{% endblock %}

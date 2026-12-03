@@ -1,0 +1,33 @@
+{
+  "profile": {
+    "name": "Raka Pratama",
+    "title": "Web Developer (Python & Flask)",
+    "about": "Mahasiswa Informatika yang suka membangun aplikasi web sederhana tapi rapi. Fokus di backend Python, desain basis data, dan antarmuka yang nyaman dipakai di HP maupun laptop. Semua isi halaman ini bisa diubah lewat dasbor admin.",
+    "email": "raka@example.com",
+    "phone": "+62 812-0000-0000",
+    "location": "Indonesia",
+    "github": "https://github.com/username",
+    "linkedin": "https://www.linkedin.com/in/username"
+  },
+  "skills": [
+    {"name": "Python", "category": "Backend", "level": 85},
+    {"name": "Flask", "category": "Backend", "level": 80},
+    {"name": "SQLite", "category": "Backend", "level": 75},
+    {"name": "HTML5", "category": "Frontend", "level": 90},
+    {"name": "CSS3", "category": "Frontend", "level": 80},
+    {"name": "JavaScript", "category": "Frontend", "level": 65},
+    {"name": "Git & GitHub", "category": "Tools", "level": 70}
+  ],
+  "experiences": [
+    {"company": "Laboratorium Pemrograman Web", "position": "Asisten Praktikum", "period": "Sep 2025 - Sekarang", "description": "Membantu mahasiswa memahami routing, templating, dan CRUD dengan Flask."},
+    {"company": "Freelance", "position": "Web Developer", "period": "Jan 2025 - Agu 2025", "description": "Membuat company profile untuk UMKM lokal dengan HTML, CSS, dan Python."}
+  ],
+  "projects": [
+    {"title": "Aplikasi Catatan Keuangan", "description": "Mencatat pemasukan dan pengeluaran harian lengkap dengan ringkasan bulanan.", "tech": "Flask, SQLite, CSS3", "link": "https://github.com/username/catatan-keuangan"},
+    {"title": "Katalog Buku Kampus", "description": "Katalog buku perpustakaan dengan pencarian dan filter kategori.", "tech": "Python, HTML5, JSON", "link": ""}
+  ],
+  "education": [
+    {"school": "Universitas Contoh", "major": "S1 Teknik Informatika", "period": "2023 - Sekarang", "description": "IPK 3,80. Fokus pada pengembangan web dan basis data."},
+    {"school": "SMA Negeri 1 Contoh", "major": "IPA", "period": "2020 - 2023", "description": ""}
+  ]
+}

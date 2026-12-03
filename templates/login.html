@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Masuk - Dasbor{% endblock %}
+{% block body_class %}admin login-page{% endblock %}
+{% block body %}
+<main class="login-card">
+  <h1>Masuk ke dasbor</h1>
+  {% include "_flash.html" %}
+  {% if error %}<p class="flash flash-error">{{ error }}</p>{% endif %}
+  <form method="post" class="form">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required autofocus autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary" type="submit">Masuk</button>
+  </form>
+  <p><a href="{{ url_for('index') }}">Kembali ke portofolio</a></p>
+</main>
+{% endblock %}

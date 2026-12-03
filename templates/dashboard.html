@@ -1,0 +1,19 @@
+{% extends "admin_base.html" %}
+{% block title %}Dasbor - Portofolio{% endblock %}
+{% block content %}
+<h1>Ringkasan</h1>
+<p class="muted">Pilih bagian yang mau kamu ubah. Perubahan langsung tampil di halaman publik.</p>
+<div class="stat-grid">
+  <a class="stat" href="{{ url_for('edit_profile') }}">
+    <span class="stat-num">1</span>
+    <span>Profil</span>
+  </a>
+  {% for c in cards %}
+    <a class="stat" href="{{ url_for('list_items', entity=c.key) }}">
+      <span class="stat-num">{{ c.count }}</span>
+      <span>{{ c.label }}</span>
+    </a>
+  {% endfor %}
+</div>
+<p><a href="{{ url_for('api_portfolio') }}" target="_blank" rel="noopener">Lihat data portofolio dalam format JSON</a></p>
+{% endblock %}
